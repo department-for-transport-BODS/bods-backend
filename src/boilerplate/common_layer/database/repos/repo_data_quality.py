@@ -22,7 +22,7 @@ from .repo_common import BaseRepositoryWithId
 logger = get_logger()
 
 SCHEMA_VIOLATION_DETAILS_MAX_LENGTH: int = (
-    cast(String, DataQualitySchemaViolation.__table__.c["details"].type).length or 0
+    cast(String, DataQualitySchemaViolation.__table__.c["details"].type).length or 1024
 )
 _ENUM_SET_PATTERN = re.compile(
     r"\s*is not an element of the set \{(.*)\}\.?", re.DOTALL
