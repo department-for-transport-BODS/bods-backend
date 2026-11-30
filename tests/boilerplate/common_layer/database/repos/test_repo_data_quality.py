@@ -18,12 +18,17 @@ from common_layer.database.models import (
 from common_layer.database.repos import (
     DataQualityPTIObservationRepo,
     OrganisationDatasetRevisionRepo,
+    add_schema_violations_to_db,
     create_violation_from_parse_error,
     format_violation_details,
 )
 from common_layer.database.repos.operation_decorator import SQLDBClientError
+from common_layer.database.repos.repo_data_quality import (
+    SCHEMA_VIOLATION_DETAILS_MAX_LENGTH,
+)
 from common_layer.exceptions import SchemaViolationsFound
 from lxml import etree
+from lxml.etree import _Element  # type: ignore
 from pti.app.models.models_pti import PtiObservation, PtiRule, PtiViolation
 from sqlalchemy.exc import SQLAlchemyError
 
@@ -176,12 +181,12 @@ AUTHORITY_NAME_ENUM_MESSAGE = (
             AUTHORITY_NAME_ENUM_MESSAGE,
             "Element '{http://www.transxchange.org.uk/}AuthorityName': "
             "[facet 'enumeration'] The value 'TransportforWales' is not an element "
-            "of the set of allowed values.",
+            "of the set of 185 allowed values.",
             id="Enumeration allowed values removed",
         ),
         pytest.param(
             "x" * 3000,
-            "x" * 1021 + "...",
+            "x" * (SCHEMA_VIOLATION_DETAILS_MAX_LENGTH - 3) + "...",
             id="Long message truncated to column length",
         ),
         pytest.param(
@@ -197,8 +202,8 @@ AUTHORITY_NAME_ENUM_MESSAGE = (
             id="Short enumeration unchanged",
         ),
         pytest.param(
-            "x" * 1024,
-            "x" * 1024,
+            "x" * SCHEMA_VIOLATION_DETAILS_MAX_LENGTH,
+            "x" * SCHEMA_VIOLATION_DETAILS_MAX_LENGTH,
             id="Message at column limit unchanged",
         ),
     ],
@@ -210,7 +215,7 @@ def test_format_violation_details(message: str, expected: str):
     result = format_violation_details(message)
 
     assert result == expected
-    assert len(result) <= 1024
+    assert len(result) <= SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
 
 
 def test_create_violation_from_parse_error_truncates_long_message():
@@ -223,38 +228,68 @@ def test_create_violation_from_parse_error_truncates_long_message():
 
     violation = create_violation_from_parse_error(exc, 1, "file.xml")
 
-    assert len(violation.details) == 1024
+    assert len(violation.details) == SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
     assert violation.line == 5
 
 
-def test_invalid_authority_saves_violation_and_records_schema_error(test_db: SqlDB):
-    """Validate a real XML file and store its violation and processing result."""
-    xml_path = (
-        Path(__file__).resolve().parents[4]
-        / "timetables_etl/pti/validators/data/lines/bodp3613lineidpass.xml"
+def insert_revision(test_db: SqlDB) -> int:
+    """Insert a dataset revision for violations to reference"""
+    return (
+        OrganisationDatasetRevisionRepo(test_db)
+        .insert(OrganisationDatasetRevisionFactory.create())
+        .id
     )
-    xml = xml_path.read_bytes()
+
+
+def test_long_non_enumeration_violation_saves_to_details_column(test_db: SqlDB):
+    """
+    Test a long message that can only be truncated fits the real details column
+    """
+    revision_id = insert_revision(test_db)
+    exc = Exception()
+    exc.msg = "Element 'Foo': " + "invalid content " * 300  # type: ignore[attr-defined]
+
+    add_schema_violations_to_db(
+        test_db, [create_violation_from_parse_error(exc, revision_id, "file.xml")]
+    )
+
+    with test_db.session_scope() as session:
+        violation = (
+            session.query(DataQualitySchemaViolation)
+            .filter_by(revision_id=revision_id)
+            .one()
+        )
+        assert violation.details.startswith("Element 'Foo': invalid content")
+        assert violation.details.endswith("...")
+
+
+TXC_FILE = (
+    Path(__file__).resolve().parents[4]
+    / "timetables_etl/pti/validators/data/lines/bodp3613lineidpass.xml"
+)
+
+
+def load_txc_with_circulated_authorities(authorities: bytes) -> _Element:
+    """Load a valid TxC 2.4 file with its CirculatedAuthority entries replaced"""
+    xml = TXC_FILE.read_bytes()
     line_ref = b"<LineRef>l_1</LineRef>"
-    authority = b"<AuthorityName>Bristol</AuthorityName>"
+    authority = (
+        b"<CirculatedAuthority>\n\t\t\t\t\t<AuthorityName>Bristol</AuthorityName>"
+        b"\n\t\t\t\t</CirculatedAuthority>"
+    )
     assert xml.count(line_ref) == 4
     assert xml.count(authority) == 1
     xml = xml.replace(line_ref, b"<LineRef>ABC:FIN50:L1:summer</LineRef>")
-    xml = xml.replace(authority, b"<AuthorityName>TransportforWales</AuthorityName>")
-    root = etree.fromstring(xml)
-    schema = load_schema(XMLSchemaType.TRANSXCHANGE, "2.4")
-    assert not schema.validate(root)
-    assert any(
-        "TransportforWales" in error.message and len(error.message) > 1024
-        for error in schema.error_log
-    )
+    return etree.fromstring(xml.replace(authority, authorities))
 
-    revision = OrganisationDatasetRevisionRepo(test_db).insert(
-        OrganisationDatasetRevisionFactory.create()
-    )
+
+def run_schema_check(test_db: SqlDB, root: _Element, object_key: str) -> int:
+    """Run the schema check lambda on a parsed file and return the revision id"""
+    revision_id = insert_revision(test_db)
     event = {
-        "DatasetRevisionId": revision.id,
+        "DatasetRevisionId": revision_id,
         "Bucket": "test-bucket",
-        "ObjectKey": "uploads/invalid-authority.xml",
+        "ObjectKey": object_key,
     }
     module = "common_lambdas.schema_check.app.schema_check"
     with (
@@ -264,22 +299,81 @@ def test_invalid_authority_saves_violation_and_records_schema_error(test_db: Sql
         pytest.raises(SchemaViolationsFound),
     ):
         lambda_handler(event, MagicMock())
+    return revision_id
+
+
+def test_invalid_authority_saves_violation_and_records_schema_error(test_db: SqlDB):
+    """Validate a real XML file and store its violation and processing result."""
+    root = load_txc_with_circulated_authorities(
+        b"<CirculatedAuthority><AuthorityName>TransportforWales</AuthorityName>"
+        b"</CirculatedAuthority>"
+    )
+    schema = load_schema(XMLSchemaType.TRANSXCHANGE, "2.4")
+    assert not schema.validate(root)
+    assert any(
+        "TransportforWales" in error.message
+        and len(error.message) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
+        for error in schema.error_log
+    )
+
+    revision_id = run_schema_check(test_db, root, "uploads/invalid-authority.xml")
 
     with test_db.session_scope() as session:
         violation = (
             session.query(DataQualitySchemaViolation)
-            .filter_by(revision_id=revision.id)
+            .filter_by(revision_id=revision_id)
             .one()
         )
         result, error = (
             session.query(FileProcessingResult, PipelineErrorCode)
             .join(PipelineErrorCode)
-            .filter(FileProcessingResult.revision_id == revision.id)
+            .filter(FileProcessingResult.revision_id == revision_id)
             .one()
         )
         assert violation.filename == "invalid-authority.xml"
         assert "TransportforWales" in violation.details
-        assert "is not an element of the set of allowed values." in violation.details
-        assert len(violation.details) <= 1024
+        assert (
+            "is not an element of the set of 154 allowed values." in violation.details
+        )
+        assert len(violation.details) <= SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
         assert result.status == TaskState.FAILURE
         assert error.error == ETLErrorCode.SCHEMA_ERROR.value
+
+
+def test_each_invalid_circulated_authority_saves_its_own_violation(test_db: SqlDB):
+    """
+    Test only invalid AuthorityNames produce violations, one row per name,
+    while valid names and UnverifiedAuthorityName produce nothing
+    """
+    authorities = [
+        b"<AuthorityName>WestYorkshireCA</AuthorityName>",
+        b"<AuthorityName>Bristol</AuthorityName>",
+        b"<AuthorityName>GreaterManchesterMCA</AuthorityName>",
+        b"<AuthorityName>Wrexham</AuthorityName>",
+        b"<UnverifiedAuthorityName>Any Council</UnverifiedAuthorityName>",
+    ]
+    root = load_txc_with_circulated_authorities(
+        b"\n".join(
+            b"<CirculatedAuthority>" + name + b"</CirculatedAuthority>"
+            for name in authorities
+        )
+    )
+
+    revision_id = run_schema_check(test_db, root, "uploads/many-authorities.xml")
+
+    with test_db.session_scope() as session:
+        violations = (
+            session.query(DataQualitySchemaViolation)
+            .filter_by(revision_id=revision_id)
+            .order_by(DataQualitySchemaViolation.line)
+            .all()
+        )
+        assert [(v.line, v.details) for v in violations] == [
+            (
+                line,
+                "Element '{http://www.transxchange.org.uk/}AuthorityName': "
+                f"[facet 'enumeration'] The value '{name}' is not an element "
+                "of the set of 154 allowed values.",
+            )
+            for line, name in [(525, "WestYorkshireCA"), (527, "GreaterManchesterMCA")]
+        ]
