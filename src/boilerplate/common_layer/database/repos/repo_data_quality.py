@@ -24,14 +24,12 @@ logger = get_logger()
 SCHEMA_VIOLATION_DETAILS_MAX_LENGTH: int = (
     cast(String, DataQualitySchemaViolation.__table__.c["details"].type).length or 1024
 )
-_ENUM_SET_PATTERN = re.compile(
-    r"\s*is not an element of the set \{(.*)\}\.?", re.DOTALL
-)
-_ENUM_VALUE_PATTERN = re.compile(r"'[^']*'")
+ENUM_SET_PATTERN = re.compile(r"\s*is not an element of the set \{(.*)\}\.?", re.DOTALL)
+ENUM_VALUE_PATTERN = re.compile(r"'[^']*'")
 
 
 def _summarise_enum_set(match: re.Match[str]) -> str:
-    count = len(_ENUM_VALUE_PATTERN.findall(match.group(1)))
+    count = len(ENUM_VALUE_PATTERN.findall(match.group(1)))
     allowed = f"{count} allowed values" if count else "allowed values"
     return f" is not an element of the set of {allowed}."
 
@@ -42,7 +40,7 @@ def format_violation_details(message: str) -> str:
     data_quality_schemaviolation.details column
     """
     if len(message) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH:
-        message = _ENUM_SET_PATTERN.sub(_summarise_enum_set, message)
+        message = ENUM_SET_PATTERN.sub(_summarise_enum_set, message)
         if len(message) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH:
             message = message[: SCHEMA_VIOLATION_DETAILS_MAX_LENGTH - 3] + "..."
     return message
