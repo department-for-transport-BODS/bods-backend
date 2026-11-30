@@ -38,7 +38,7 @@ def test_handle_xml_syntax_error_inserts_violation() -> None:
 def test_add_violations_to_db_bulk_inserts_violations() -> None:
     """Violations are inserted through the schema violation repository."""
     db = Mock()
-    violation = Mock()
+    violation = Mock(details="Start tag expected, '<' not found")
     inserted = [Mock()]
 
     with patch(

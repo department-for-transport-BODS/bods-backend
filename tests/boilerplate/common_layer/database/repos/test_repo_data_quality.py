@@ -2,6 +2,7 @@
 Data Quality tests
 """
 
+from datetime import UTC, datetime
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -172,6 +173,12 @@ AUTHORITY_NAME_ENUM_MESSAGE = (
     "[facet 'enumeration'] The value 'TransportforWales' is not an element "
     f"of the set {{{AUTHORITY_NAMES}}}."
 )
+NETEX_VALUES = ", ".join(f"'UK_PI_{i}'" for i in range(300))
+NETEX_REF_ENUM_MESSAGE = (
+    "Element '{http://www.netex.org.uk/netex}TypeOfFrameRef', attribute 'ref': "
+    "[facet 'enumeration'] The value 'UK_PI_BAD' is not an element "
+    f"of the set {{{NETEX_VALUES}}}."
+)
 
 
 @pytest.mark.parametrize(
@@ -183,11 +190,6 @@ AUTHORITY_NAME_ENUM_MESSAGE = (
             "[facet 'enumeration'] The value 'TransportforWales' is not an element "
             "of the set of 185 allowed values.",
             id="Enumeration allowed values removed",
-        ),
-        pytest.param(
-            "x" * 3000,
-            "x" * (SCHEMA_VIOLATION_DETAILS_MAX_LENGTH - 3) + "...",
-            id="Long message truncated to column length",
         ),
         pytest.param(
             "Element 'Journey': This element is not expected.",
@@ -216,6 +218,79 @@ def test_format_violation_details(message: str, expected: str):
 
     assert result == expected
     assert len(result) <= SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
+
+
+def test_format_violation_details_keeps_start_and_end_of_long_message():
+    """
+    Test a message too long to summarise keeps its start and the reason at the end
+    """
+    start = (
+        "Element '{http://www.netex.org.uk/netex}TypeOfFrameRef', attribute 'ref': '"
+    )
+    end = "' is not a valid value of the atomic type 'xsd:NMTOKEN'."
+
+    result = format_violation_details(start + "x" * 3000 + end)
+
+    assert len(result) == SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
+    assert result.startswith(start + "xxx")
+    assert result.endswith("xxx" + end)
+    assert result.count(" [...] ") == 1
+
+
+def test_format_violation_details_shortens_real_authority_name_message():
+    """
+    Test the real TxC 2.4 AuthorityName message, which lists every allowed name,
+    is replaced with a count of the allowed values
+    """
+    root = load_txc_with_circulated_authorities(
+        b"<CirculatedAuthority><AuthorityName>TransportforWales</AuthorityName>"
+        b"</CirculatedAuthority>"
+    )
+    schema = load_schema(XMLSchemaType.TRANSXCHANGE, "2.4")
+    assert not schema.validate(root)
+    messages = [
+        error.message
+        for error in schema.error_log
+        if "TransportforWales" in error.message
+    ]
+    assert len(messages) == 1
+    assert len(messages[0]) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
+
+    assert format_violation_details(messages[0]) == (
+        "Element '{http://www.transxchange.org.uk/}AuthorityName': "
+        "[facet 'enumeration'] The value 'TransportforWales' is not an element "
+        "of the set of 154 allowed values."
+    )
+
+
+def test_format_violation_details_keeps_netex_attribute_and_value():
+    """
+    Test a long NeTEx enumeration message keeps the attribute and invalid value
+    """
+    result = format_violation_details(NETEX_REF_ENUM_MESSAGE)
+
+    assert result == (
+        "Element '{http://www.netex.org.uk/netex}TypeOfFrameRef', attribute 'ref': "
+        "[facet 'enumeration'] The value 'UK_PI_BAD' is not an element "
+        "of the set of 300 allowed values."
+    )
+
+
+@pytest.mark.parametrize(
+    "message",
+    [
+        pytest.param(AUTHORITY_NAME_ENUM_MESSAGE, id="Enumeration message"),
+        pytest.param(NETEX_REF_ENUM_MESSAGE, id="NeTEx enumeration message"),
+        pytest.param("Element 'Foo': " + "x" * 3000, id="Message cut to fit"),
+    ],
+)
+def test_format_violation_details_is_idempotent(message: str):
+    """
+    Test shortening an already shortened message changes nothing
+    """
+    once = format_violation_details(message)
+
+    assert format_violation_details(once) == once
 
 
 def test_create_violation_from_parse_error_truncates_long_message():
@@ -247,7 +322,9 @@ def test_long_non_enumeration_violation_saves_to_details_column(test_db: SqlDB):
     """
     revision_id = insert_revision(test_db)
     exc = Exception()
-    exc.msg = "Element 'Foo': " + "invalid content " * 300  # type: ignore[attr-defined]
+    exc.msg = (  # type: ignore[attr-defined]
+        "Element 'Foo': " + "invalid content " * 300 + "This element is not expected."
+    )
 
     add_schema_violations_to_db(
         test_db, [create_violation_from_parse_error(exc, revision_id, "file.xml")]
@@ -260,7 +337,37 @@ def test_long_non_enumeration_violation_saves_to_details_column(test_db: SqlDB):
             .one()
         )
         assert violation.details.startswith("Element 'Foo': invalid content")
-        assert violation.details.endswith("...")
+        assert violation.details.endswith("This element is not expected.")
+        assert " [...] " in violation.details
+
+
+def test_add_schema_violations_to_db_saves_long_message(test_db: SqlDB):
+    """
+    Test a 3,000 character message passed straight to add_schema_violations_to_db
+    is shortened to fit the real details column instead of failing the insert
+    """
+    revision_id = insert_revision(test_db)
+    message = "Element 'Foo': " + "x" * 2955 + " This element is not expected."
+    assert len(message) == 3000
+    violation = DataQualitySchemaViolation(
+        filename="file.xml",
+        line=1,
+        details=message,
+        created=datetime.now(UTC),
+        revision_id=revision_id,
+    )
+
+    add_schema_violations_to_db(test_db, [violation])
+
+    with test_db.session_scope() as session:
+        saved = (
+            session.query(DataQualitySchemaViolation)
+            .filter_by(revision_id=revision_id)
+            .one()
+        )
+        assert len(saved.details) == SCHEMA_VIOLATION_DETAILS_MAX_LENGTH
+        assert saved.details.startswith("Element 'Foo': xxx")
+        assert saved.details.endswith("xxx This element is not expected.")
 
 
 TXC_FILE = (

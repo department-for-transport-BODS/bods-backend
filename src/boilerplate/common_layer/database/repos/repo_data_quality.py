@@ -26,6 +26,7 @@ SCHEMA_VIOLATION_DETAILS_MAX_LENGTH: int = (
 )
 ENUM_SET_PATTERN = re.compile(r"\s*is not an element of the set \{(.*)\}\.?", re.DOTALL)
 ENUM_VALUE_PATTERN = re.compile(r"'[^']*'")
+TRUNCATION_MARKER = " [...] "
 
 
 def _summarise_enum_set(match: re.Match[str]) -> str:
@@ -34,15 +35,23 @@ def _summarise_enum_set(match: re.Match[str]) -> str:
     return f" is not an element of the set of {allowed}."
 
 
+def _keep_start_and_end(message: str) -> str:
+    keep = SCHEMA_VIOLATION_DETAILS_MAX_LENGTH - len(TRUNCATION_MARKER)
+    start_length = keep - keep // 2
+    return message[:start_length] + TRUNCATION_MARKER + message[-(keep // 2) :]
+
+
 def format_violation_details(message: str) -> str:
     """
-    Shorten enumeration messages and truncate details to fit the
-    data_quality_schemaviolation.details column
+    Shorten a schema violation message to fit the
+    data_quality_schemaviolation.details column.
+    Enumeration value lists are replaced with a count of allowed values; anything
+    still too long keeps its start and end, so the reason at the end isn't lost.
     """
     if len(message) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH:
         message = ENUM_SET_PATTERN.sub(_summarise_enum_set, message)
         if len(message) > SCHEMA_VIOLATION_DETAILS_MAX_LENGTH:
-            message = message[: SCHEMA_VIOLATION_DETAILS_MAX_LENGTH - 3] + "..."
+            message = _keep_start_and_end(message)
     return message
 
 
@@ -88,11 +97,13 @@ def add_schema_violations_to_db(
     db: SqlDB, violations: list[DataQualitySchemaViolation]
 ) -> list[DataQualitySchemaViolation]:
     """
-    Add Schema Violations Found to Database
+    Add Schema Violations Found to Database, shortening details to fit the column
     """
     if not violations:
         logger.info("No Violations found. Skipping Database Insert of Violations")
         return []
+    for violation in violations:
+        violation.details = format_violation_details(violation.details)
     logger.info("Adding Violations to DB", count=len(violations))
     result = DataQualitySchemaViolationRepo(db).bulk_insert(violations)
     logger.info("Successfully added violations to DB", count=len(result))
