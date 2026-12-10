@@ -59,7 +59,6 @@ GeoAlchemy2 = "^0.16.0"
 structlog = "^24.4.0"
 shapely = "^2.0.6"
 pydantic-settings = "^2.7.1"
-notifications-python-client = "^10.0.1"
 aws-lambda-powertools = { extras = ["tracer"], version = "^3.4.0" }
 
 # Periodic Task Lambda Dependencies
@@ -67,21 +66,21 @@ aws-lambda-powertools = { extras = ["tracer"], version = "^3.4.0" }
 pyproj = "^3.7.0"
 lxml = "^5.3.0"
 
+# Keep these groups to generate empty requirements files for the Lambdas.
 [tool.poetry.group.naptan_cache_id_updater.dependencies]
-pyproj = "^3.7.0"
 
 [tool.poetry.group.consolidate_tracks_batcher.dependencies]
-pyproj = "^3.7.0"
 
 [tool.poetry.group.consolidate_tracks_updater.dependencies]
-pyproj = "^3.7.0"
 
 [tool.poetry.group.consolidate_tracks_stat_reporter.dependencies]
-pyproj = "^3.7.0"
 
 # Timetables ETL Lambda Dependencies
 [tool.poetry.group.etl.dependencies]
 pyproj = "^3.7.0"
+lxml = "^5.3.0"
+
+[tool.poetry.group.fares_etl.dependencies]
 lxml = "^5.3.0"
 
 [tool.poetry.group.pti.dependencies]
@@ -114,8 +113,14 @@ lxml = "^5.3.0"
 [tool.poetry.group.validation.dependencies]
 lxml = "^5.3.0"
 
+# common_layer.utils loads notifications only when sending email.
+# These two Lambdas send notifications; PTI only imports its hash helper.
 [tool.poetry.group.generate_output_zip.dependencies]
 lxml = "^5.3.0"
+notifications-python-client = "^10.0.1"
+
+[tool.poetry.group.metadata_aggregation.dependencies]
+notifications-python-client = "^10.0.1"
 
 # Dev & Tooling Dependencies
 [tool.poetry.group.model_gen.dependencies]

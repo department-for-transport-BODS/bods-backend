@@ -24,7 +24,6 @@ from common_layer.database.repos.repo_data_quality import (
     DataQualityPTIValidationResultRepo,
 )
 from common_layer.exceptions.exception_email import GovUkEmailException
-from common_layer.notification import get_notifications
 from structlog.stdlib import get_logger
 
 AGENT_USER = 5
@@ -42,6 +41,7 @@ def sha1sum(content: Union[bytes, bytearray, memoryview]) -> str:
     return hashlib.sha1(content).hexdigest()
 
 
+# pylint: disable=too-many-locals
 def send_failure_email(db: SqlDB, revision_id: int):
     """Send the failure email
 
@@ -49,6 +49,9 @@ def send_failure_email(db: SqlDB, revision_id: int):
         db (SqlDB): db object to find all the necessary details
         event_data (ExceptionHandlerInputData): Event data object with all the information
     """
+    # pylint: disable=import-outside-toplevel
+    from common_layer.notification import get_notifications
+
     log.info("Sending the email for the failure", revision_id=revision_id)
     revision, dataset = get_dataset_details(db, revision_id)
     is_pti_compliant = not get_dataset_pti_compliance(db, revision)
@@ -194,6 +197,9 @@ def send_revision_published_notification(db: SqlDB, revision_id: int) -> None:
         db (SqlDB): Database object for queries execution
         revision_id (int): Revision id of the dataset published
     """
+    # pylint: disable=import-outside-toplevel
+    from common_layer.notification import get_notifications
+
     try:
         log.info(
             "Sending dataset published revision notification for revision:",
