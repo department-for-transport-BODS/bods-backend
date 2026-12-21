@@ -105,6 +105,5 @@ class PointRefs(BaseModel):
         list[VersionedRef],
         Field(
             description="Generic points of any type in the network",
-            default_factory=list,
         ),
     ] = []
