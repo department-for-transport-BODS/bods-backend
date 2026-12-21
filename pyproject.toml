@@ -36,8 +36,8 @@ send-email = "tools.email.cli:app"
 exception-handler = "tools.exception_handler.cli:app"
 
 [tool.poetry.dependencies]
-python = "^3.11"
-lxml = "^5.3.0"
+python = ">=3.11.5,<3.12"
+lxml = "^6.1.0"
 pydantic = "^2.9.2"
 boto3 = "^1.35.57"
 structlog = "^24.4.0"
@@ -64,7 +64,7 @@ aws-lambda-powertools = { extras = ["tracer"], version = "^3.4.0" }
 # Periodic Task Lambda Dependencies
 [tool.poetry.group.naptan_cache_populator.dependencies]
 pyproj = "^3.7.0"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 # Keep these groups to generate empty requirements files for the Lambdas.
 [tool.poetry.group.naptan_cache_id_updater.dependencies]
@@ -78,45 +78,45 @@ lxml = "^5.3.0"
 # Timetables ETL Lambda Dependencies
 [tool.poetry.group.etl.dependencies]
 pyproj = "^3.7.0"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.fares_etl.dependencies]
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.pti.dependencies]
 attrs = "^24.2.0"
 isoduration = "^20.11.0"
 pyproj = "^3.7.0"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.clamav_scanner.dependencies]
 clamd = "^1.0.2"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.file_validation.dependencies]
 defusedxml = "^0.7.1"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 # Post Schema Task Lambda Dependencies
 [tool.poetry.group.post_schema_check.dependencies]
 pyproj = "^3.7.0"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 # File Attributes Lambda Dependencies
 [tool.poetry.group.file_attributes_etl.dependencies]
 pyproj = "^3.7.0"
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.schema_check.dependencies]
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 [tool.poetry.group.validation.dependencies]
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 
 # common_layer.utils loads notifications only when sending email.
 # These two Lambdas send notifications; PTI only imports its hash helper.
 [tool.poetry.group.generate_output_zip.dependencies]
-lxml = "^5.3.0"
+lxml = "^6.1.0"
 notifications-python-client = "^10.0.1"
 
 [tool.poetry.group.metadata_aggregation.dependencies]
@@ -132,14 +132,18 @@ pylint = "^3.3.4"
 black = "26.10.1"
 pytest = "^8.3.5"
 pytest-asyncio = "^0.25.3"
-types-lxml = "^2024.11.8"
+cryptography = "^50.0.0"
+jinja2 = "^3.1.6"
+pyopenssl = "^26.0.0"
+soupsieve = "^4.0.0"
+types-lxml = "^2026.2.16"
 freezegun = "^1.5.1"
 factory-boy = "^3.3.1"
 mypy-boto3-s3 = "^1.35.76"
 boto3-stubs = { extras = ["essential"], version = "^1.35.0" }
 pytest-cov = "^6.0.0"
-rich = "^13.9.4"
-aws-sam-cli = "^1.134.0"
+rich = "^14.3.3"
+aws-sam-cli = "^1.175.0"
 aws-sam-cli-local = "^1.70.0"
 python-dotenv = "^1.0.1"
 typer = "^0.15.2"
