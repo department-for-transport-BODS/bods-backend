@@ -36,7 +36,7 @@ send-email = "tools.email.cli:app"
 exception-handler = "tools.exception_handler.cli:app"
 
 [tool.poetry.dependencies]
-python = ">=3.11.5,<3.12"
+python = "^3.11.5"
 lxml = "^6.1.0"
 pydantic = "^2.9.2"
 boto3 = "^1.35.57"
@@ -143,8 +143,8 @@ mypy-boto3-s3 = "^1.35.76"
 boto3-stubs = { extras = ["essential"], version = "^1.35.0" }
 pytest-cov = "^6.0.0"
 rich = "^14.3.3"
-aws-sam-cli = "^1.175.0"
-aws-sam-cli-local = "^1.70.0"
+aws-sam-cli = { version = "^1.175.0", python = "<3.15" }
+aws-sam-cli-local = { version = "^1.70.0", python = "<3.15" }
 python-dotenv = "^1.0.1"
 typer = "^0.15.2"
 aws-lambda-powertools = { extras = ["all"], version = "^3.4.0" }

@@ -23,6 +23,7 @@ files = [
     {file = "arrow-1.3.0-py3-none-any.whl", hash = "sha256:c728b120ebc00eb84e01882a6f5e7927a53960aa990ce7dd2b10f39005a67f80"},
     {file = "arrow-1.3.0.tar.gz", hash = "sha256:d4540617648cb5f895730f1ad8c82a65f2dad0166f57b75f3ca54759c4d67a85"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [package.dependencies]
 python-dateutil = ">=2.7.0"
@@ -92,6 +93,7 @@ description = "Python library to compile, build & package AWS Lambda functions f
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "aws_lambda_builders-1.72.0-py3-none-any.whl", hash = "sha256:bb76a4f3a79f04e0cd6c0dee38f05efba59383d9e29ca883073ac478720ca44a"},
     {file = "aws_lambda_builders-1.72.0.tar.gz", hash = "sha256:3ffd826f7f9c665e3aaa887ce445a35fd30bedf8d5e60c3013477852c8595339"},
@@ -143,6 +145,7 @@ description = "AWS SAM CLI is a CLI tool for local development and testing of Se
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "aws_sam_cli-1.175.0-py3-none-any.whl", hash = "sha256:00839df4eb125f2676c04729e72917aec3ae07c76f58eedde341489b3978cfc2"},
     {file = "aws_sam_cli-1.175.0.tar.gz", hash = "sha256:389069390d6641fa545d91198dfddf096a6c9f64997c575dc3dca987794107e3"},
@@ -186,6 +189,7 @@ description = "Simple wrapper around AWS SAM CLI for use with LocalStack"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "aws-sam-cli-local-1.70.0.tar.gz", hash = "sha256:574b9d182ad551520fbd2bd030227baa57340aa93ad63d0d7c9afacfa59d5fa4"},
 ]
@@ -203,6 +207,7 @@ description = "AWS SAM Translator is a library that transform SAM templates into
 optional = false
 python-versions = "!=4.0,<=4.0,>=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "aws_sam_translator-1.118.0-py3-none-any.whl", hash = "sha256:cce37ee79f03910348047aeedefda0eb15a3c6c3c68f9b4bbda5d47ec8ef29d5"},
     {file = "aws_sam_translator-1.118.0.tar.gz", hash = "sha256:117885ba599c6f890c3a5ed20d80dde2a2a3b8c5a784fa58fdccd8ae822f34ef"},
@@ -240,6 +245,7 @@ description = "A common runtime for AWS Python projects"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "awscrt-0.38.0-cp310-cp310-macosx_10_15_universal2.whl", hash = "sha256:83ad2ef749959ff866f6379d12b0fcf05e3df222350777f8ed1027160e10fe3c"},
     {file = "awscrt-0.38.0-cp310-cp310-manylinux2014_aarch64.manylinux_2_17_aarch64.whl", hash = "sha256:f714b850a57d24794b66fe82889ae01b3a4385cd273b33669ee15175a8a07287"},
@@ -324,6 +330,7 @@ description = "Ultra-lightweight pure Python package to check if a file is binar
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "binaryornot-0.4.4-py2.py3-none-any.whl", hash = "sha256:b8b71173c917bddcd2c16070412e369c3ed7f0528926f70cac18a6c97fd563e4"},
     {file = "binaryornot-0.4.4.tar.gz", hash = "sha256:359501dfc9d40632edc9fac890e19542db1a287bbcfa58175b66658392018061"},
@@ -390,6 +397,7 @@ description = "Fast, simple object-to-object and broadcast signaling"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "blinker-1.9.0-py3-none-any.whl", hash = "sha256:ba0efaa9080b619ff2f3459d1d500c57bddea4a6b424b60a91141db6fd2f08bc"},
     {file = "blinker-1.9.0.tar.gz", hash = "sha256:b4ce2265a7abece45e7cc896e98dbebe6cead56bcf805a3d23136d145f5445bf"},
@@ -433,31 +441,19 @@ files = [
 [package.dependencies]
 botocore-stubs = "*"
 mypy-boto3-apigateway = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"apigateway\""}
-mypy-boto3-cloudformation = [
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"cloudformation\""},
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""},
-]
+mypy-boto3-cloudformation = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-dynamodb = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-ec2 = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-ecr = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"ecr\""}
 mypy-boto3-iam = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"iam\""}
 mypy-boto3-kinesis = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"kinesis\""}
-mypy-boto3-lambda = [
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""},
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"lambda\""},
-]
+mypy-boto3-lambda = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-rds = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
-mypy-boto3-s3 = [
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""},
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"s3\""},
-]
+mypy-boto3-s3 = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-schemas = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"schemas\""}
 mypy-boto3-secretsmanager = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"secretsmanager\""}
 mypy-boto3-signer = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"signer\""}
-mypy-boto3-sqs = [
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""},
-    {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"sqs\""},
-]
+mypy-boto3-sqs = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"essential\""}
 mypy-boto3-stepfunctions = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"stepfunctions\""}
 mypy-boto3-sts = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"sts\""}
 mypy-boto3-xray = {version = ">=1.45.0,<1.46.0", optional = true, markers = "extra == \"xray\""}
@@ -974,6 +970,7 @@ description = "Python module to generate and modify bytecode"
 optional = false
 python-versions = ">=3.11"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "bytecode-0.19.2-py3-none-any.whl", hash = "sha256:10d6e1735efc5ebbdf6f24430187cf35e1a74cdc63f347a73c391ffe0c731714"},
     {file = "bytecode-0.19.2.tar.gz", hash = "sha256:f3a59afb6038fa1c16689caff2958ad20157742c2a25478fd681bc057ad66142"},
@@ -990,6 +987,7 @@ files = [
     {file = "certifi-2026.11.20-py3-none-any.whl", hash = "sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"},
     {file = "certifi-2026.11.20.tar.gz", hash = "sha256:af1cb240a8133f105aa52684a3a3258339d7f2fd0bd4e2812698ff5cf5588c4e"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [[package]]
 name = "cffi"
@@ -1112,6 +1110,7 @@ description = "Checks CloudFormation templates for practices and behaviour that 
 optional = false
 python-versions = "<3.15,>=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "cfn_lint-1.58.0-py3-none-any.whl", hash = "sha256:9d9f06043160756a6158f5c3f92a44ce38254b1c578127461608305bc8262987"},
     {file = "cfn_lint-1.58.0.tar.gz", hash = "sha256:ba02cd7f7e06c8bc160936051a03ec931af52943fcc9cc72ad2748caa0f2a103"},
@@ -1138,6 +1137,7 @@ description = "Universal encoding detector for Python 3"
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "chardet-5.2.0-py3-none-any.whl", hash = "sha256:e1cf59446890a00105fe7b7912492ea04b6e6f06d4b742b2c788469e34c82970"},
     {file = "chardet-5.2.0.tar.gz", hash = "sha256:1b3b6ff479a8c414bc3fa2c0852995695c4a026dcd6d0633b2dd092ca39c1cf7"},
@@ -1257,6 +1257,7 @@ files = [
     {file = "charset_normalizer-3.4.0-py3-none-any.whl", hash = "sha256:fe9f97feb71aa9896b81973a7bbada8c49501dc73e58a10fcef6663af95e5079"},
     {file = "charset_normalizer-3.4.0.tar.gz", hash = "sha256:223217c3d4f82c3ac5e29032b3f1c2eb0fb591b72161f86d93f5719079dae93e"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [[package]]
 name = "chevron"
@@ -1265,6 +1266,7 @@ description = "Mustache templating language renderer"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "chevron-0.14.0-py3-none-any.whl", hash = "sha256:fbf996a709f8da2e745ef763f482ce2d311aa817d287593a5b990d6d6e4f0443"},
     {file = "chevron-0.14.0.tar.gz", hash = "sha256:87613aafdf6d77b6a90ff073165a61ae5086e21ad49057aa0e53681601800ebf"},
@@ -1317,6 +1319,7 @@ description = "A command-line utility that creates projects from project templat
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "cookiecutter-2.6.0-py3-none-any.whl", hash = "sha256:a54a8e37995e4ed963b3e82831072d1ad4b005af736bb17b99c2cbd9d41b6e2d"},
     {file = "cookiecutter-2.6.0.tar.gz", hash = "sha256:db21f8169ea4f4fdc2408d48ca44859349de2647fbe494a9d6c3edfc0542c21c"},
@@ -1501,6 +1504,7 @@ description = "Date parsing library designed to parse dates from HTML pages"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "dateparser-1.5.1-py3-none-any.whl", hash = "sha256:1d312d2dbc3cddd61fe96d336af733b54bd01d7beb5657a432c7d1c2a144a5c8"},
     {file = "dateparser-1.5.1.tar.gz", hash = "sha256:1c3d4a568b4f4d615adfc2945b54596adffc14f955c9b435030b5236226a4366"},
@@ -1523,6 +1527,7 @@ description = "Datadog APM client library"
 optional = false
 python-versions = "<3.16,>=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "ddtrace-4.17.2-cp310-cp310-macosx_14_0_arm64.whl", hash = "sha256:83ffe925097c245649cfc47f231eb09a857cfe08287ccc78cb65b1e31214bd07"},
     {file = "ddtrace-4.17.2-cp310-cp310-macosx_14_0_x86_64.whl", hash = "sha256:26da221eb97db7169e492229be0564d775445c046f79d5ff74001f6e542be357"},
@@ -1586,7 +1591,13 @@ files = [
 ]
 
 [package.dependencies]
-bytecode = {version = ">=0.14.0,<1", markers = "python_version ~= \"3.11.0\""}
+bytecode = [
+    {version = ">=0.16.0,<1", markers = "python_version >= \"3.13.0\" and python_version < \"3.14.0\""},
+    {version = ">=0.17.0,<1", markers = "python_version >= \"3.14.0\" and python_version < \"3.15.0\""},
+    {version = ">=0.19.0,<1", markers = "python_version >= \"3.15.0\""},
+    {version = ">=0.14.0,<1", markers = "python_version ~= \"3.11.0\""},
+    {version = ">=0.15.1,<1", markers = "python_version ~= \"3.12.0\""},
+]
 ddtrace-internal = "0.2.0"
 envier = ">=0.6.1,<0.7.0"
 opentelemetry-api = ">=1,<2"
@@ -1604,6 +1615,7 @@ description = "Stub internal Datadog Python package (ddtrace-internal)."
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "ddtrace_internal-0.2.0-py3-none-any.whl", hash = "sha256:bafbc6b32c9f274ead3b5b2bb1652b198b4e75fe10e7a3436e05f05711f5fbd8"},
     {file = "ddtrace_internal-0.2.0.tar.gz", hash = "sha256:6127b62706e12282b66307484beb5c35a8375b6031d61ae7073d6604620e6bdf"},
@@ -1628,6 +1640,7 @@ description = "Python @deprecated decorator to deprecate old python classes, fun
 optional = false
 python-versions = "!=3.0.*,!=3.1.*,!=3.2.*,!=3.3.*,>=2.7"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "Deprecated-1.2.18-py2.py3-none-any.whl", hash = "sha256:bd5011788200372a32418f888e326a09ff80d0214bd961147cfed01b5c018eec"},
     {file = "deprecated-1.2.18.tar.gz", hash = "sha256:422b6f6d859da6f2ef57857761bfb392480502a64c3028ca9bbe86085d72115d"},
@@ -1662,6 +1675,7 @@ description = "A Python library for the Docker Engine API."
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "docker-7.1.0-py3-none-any.whl", hash = "sha256:c96b93b7f0a746f9e77d325bcfb87422a3d8bd4f03136ae8a85b37f1898d5fc0"},
     {file = "docker-7.1.0.tar.gz", hash = "sha256:ad8c70e6e3f8926cb8a92619b832b4ea5299e2831c14284663184e200546fa6c"},
@@ -1696,6 +1710,7 @@ description = "Python application configuration via the environment"
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "envier-0.6.1-py3-none-any.whl", hash = "sha256:73609040a76be48bbcb97074d9969666484aa0de706183a6e9ef773156a8a6a9"},
     {file = "envier-0.6.1.tar.gz", hash = "sha256:3309a01bb3d8850c9e7a31a5166d5a836846db2faecb79b9cb32654dd50ca9f9"},
@@ -1761,6 +1776,7 @@ description = "A simple framework for building complex web applications."
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "flask-3.0.3-py3-none-any.whl", hash = "sha256:34e815dfaa43340d1d15a5c3a02b8476004037eb4840b34910c6e21679d288f3"},
     {file = "flask-3.0.3.tar.gz", hash = "sha256:ceb27b0af3823ea2737928a4d99d125a06175b8512c445cbd9a9ce200ef76842"},
@@ -1818,7 +1834,7 @@ description = "Lightweight in-process concurrent programming"
 optional = false
 python-versions = ">=3.7"
 groups = ["boilerplate", "database", "model-gen"]
-markers = "platform_machine == \"aarch64\" or platform_machine == \"ppc64le\" or platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"win32\" or platform_machine == \"WIN32\""
+markers = "(python_version ~= \"3.12.0\" or python_version ~= \"3.11.0\") and (platform_machine == \"aarch64\" or platform_machine == \"ppc64le\" or platform_machine == \"x86_64\" or platform_machine == \"amd64\" or platform_machine == \"AMD64\" or platform_machine == \"win32\" or platform_machine == \"WIN32\")"
 files = [
     {file = "greenlet-3.1.1-cp310-cp310-macosx_11_0_universal2.whl", hash = "sha256:0bbae94a29c9e5c7e4a2b7f0aae5c17e8e90acbfd3bf6270eeba60c39fce3563"},
     {file = "greenlet-3.1.1-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl", hash = "sha256:0fde093fb93f35ca72a556cf72c92ea3ebfda3d79fc35bb19fbe685853869a83"},
@@ -1910,6 +1926,7 @@ files = [
     {file = "idna-3.10-py3-none-any.whl", hash = "sha256:946d195a0d259cbba61165e88e65941f16e9b36ea6ddb97f00452bae8b1287d3"},
     {file = "idna-3.10.tar.gz", hash = "sha256:12f65c9b470abda6dc35cf8e63cc574b1c52b11df2c86030af0ac09b01b13ea9"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [package.extras]
 all = ["flake8 (>=7.1.1)", "mypy (>=1.11.2)", "pytest (>=8.3.2)", "ruff (>=0.6.2)"]
@@ -1921,6 +1938,7 @@ description = "Read metadata from Python packages"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "importlib_metadata-8.6.1-py3-none-any.whl", hash = "sha256:02a89390c1e15fdfdc0d7c6b25cb3e62650d0494005c97d6f148bf5b9787525e"},
     {file = "importlib_metadata-8.6.1.tar.gz", hash = "sha256:310b41d755445d74569f993ccfc22838295d9fe005425094fad953d7f15c8580"},
@@ -1987,6 +2005,7 @@ description = "Safely pass data to untrusted environments and back."
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "itsdangerous-2.2.0-py3-none-any.whl", hash = "sha256:c6242fc49e35958c8b15141343aa660db5fc54d4f13a1db01a3f5891b98700ef"},
     {file = "itsdangerous-2.2.0.tar.gz", hash = "sha256:e0050c0b7da1eea53ffaf149c0cfbb5c6e2e2b69c4bef22c81fa6eb73e5f6173"},
@@ -2029,6 +2048,7 @@ description = "Apply JSON-Patches (RFC 6902)"
 optional = false
 python-versions = ">=2.7, !=3.0.*, !=3.1.*, !=3.2.*, !=3.3.*, !=3.4.*, !=3.5.*, !=3.6.*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "jsonpatch-1.33-py2.py3-none-any.whl", hash = "sha256:0ae28c0cd062bbd8b8ecc26d7d164fbbea9652a1a3693f3b956c1eae5145dade"},
     {file = "jsonpatch-1.33.tar.gz", hash = "sha256:9fcd4009c41e6d12348b4a0ff2563ba56a2923a7dfee731d004e212e1ee5030c"},
@@ -2060,6 +2080,7 @@ description = "Identify specific nodes in a JSON document (RFC 6901)"
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "jsonpointer-3.0.0-py2.py3-none-any.whl", hash = "sha256:13e088adc14fca8b6aa8177c044e12701e6ad4b28ff10e65f2267a90109c9942"},
     {file = "jsonpointer-3.0.0.tar.gz", hash = "sha256:2b2d729f2091522d61c3b31f82e11870f60b68f43fbc705cb76bf4b832af59ef"},
@@ -2072,6 +2093,7 @@ description = "An implementation of JSON Schema validation for Python"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "jsonschema-4.23.0-py3-none-any.whl", hash = "sha256:fbadb6f8b144a8f8cf9f0b89ba94501d143e50411a1278633f56a7acf7fd5566"},
     {file = "jsonschema-4.23.0.tar.gz", hash = "sha256:d71497fef26351a33265337fa77ffeb82423f3ea21283cd9467bb03999266bc4"},
@@ -2094,6 +2116,7 @@ description = "The JSON Schema meta-schemas and vocabularies, exposed as a Regis
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "jsonschema_specifications-2024.10.1-py3-none-any.whl", hash = "sha256:a09a0680616357d9a0ecf05c12ad234479f549239d0f5b55f3deea67475da9bf"},
     {file = "jsonschema_specifications-2024.10.1.tar.gz", hash = "sha256:0f38b83639958ce1152d02a7f062902c41c8fd20d558b0c34344292d417ae272"},
@@ -2452,6 +2475,7 @@ description = "Python library for arbitrary-precision floating-point arithmetic"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mpmath-1.3.0-py3-none-any.whl", hash = "sha256:a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"},
     {file = "mpmath-1.3.0.tar.gz", hash = "sha256:7a28eb2a9774d00c7bc92411c19a89209d5da7c4c9a9e227be8330a23a25b91f"},
@@ -2470,6 +2494,7 @@ description = "Type annotations for boto3 APIGateway 1.45.0 service generated wi
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_apigateway-1.45.0-py3-none-any.whl", hash = "sha256:450e7c2787d49884e0cedebefb3a9b73e3b8405870a8043e75c7ee0cf0b57b32"},
     {file = "mypy_boto3_apigateway-1.45.0.tar.gz", hash = "sha256:2b4afbd907a3eab9180d35631319ff53d5e3aa4b7e43a11c2d971433e789c260"},
@@ -2530,6 +2555,7 @@ description = "Type annotations for boto3 ECR 1.45.0 service generated with mypy
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_ecr-1.45.0-py3-none-any.whl", hash = "sha256:e65fc0237dc92f46d42e1e6e75edd8b41468fd77fbf08dd88596c361d8d3e241"},
     {file = "mypy_boto3_ecr-1.45.0.tar.gz", hash = "sha256:dd11b02ecfc115d414cd38378d92f9b8952b9a7b3393c6fb155cd3e832406757"},
@@ -2545,6 +2571,7 @@ description = "Type annotations for boto3 IAM 1.45.3 service generated with mypy
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_iam-1.45.3-py3-none-any.whl", hash = "sha256:44a4fa5f714f6aca03d53770ca0f8afdcadc289d54cc6f6deeed3427c0fd1bde"},
     {file = "mypy_boto3_iam-1.45.3.tar.gz", hash = "sha256:006e95eecbb157514232731153c038acc281b5e6526db67837288c20de35725c"},
@@ -2560,6 +2587,7 @@ description = "Type annotations for boto3 Kinesis 1.45.0 service generated with 
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_kinesis-1.45.0-py3-none-any.whl", hash = "sha256:1747a55548995dac47bc15a6bdec503899f4793b625bd84876116a6225d8fdef"},
     {file = "mypy_boto3_kinesis-1.45.0.tar.gz", hash = "sha256:acb3ecc177cd9363d5bf01f611480c462df8412f4ce354c576b8a6f3ba52c0a3"},
@@ -2620,6 +2648,7 @@ description = "Type annotations for boto3 Schemas 1.45.0 service generated with 
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_schemas-1.45.0-py3-none-any.whl", hash = "sha256:601dc2db499c446412f0f3ccde8b09056ad277da1b815f17a31c058f2b6b11bd"},
     {file = "mypy_boto3_schemas-1.45.0.tar.gz", hash = "sha256:6c1404acfa591787d04a0f452bc48a29e97ffe6cccdb2c6f5a54a77db1b23018"},
@@ -2635,6 +2664,7 @@ description = "Type annotations for boto3 SecretsManager 1.45.0 service generate
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_secretsmanager-1.45.0-py3-none-any.whl", hash = "sha256:2b20ba85ea0dafae9547d7d4f6eb6700c87fdba18b7ba591f209cb983482ee1e"},
     {file = "mypy_boto3_secretsmanager-1.45.0.tar.gz", hash = "sha256:5b05725e6aa0be110734685ebea683b0d96bf780744632815a77d30aef0063f2"},
@@ -2650,6 +2680,7 @@ description = "Type annotations for boto3 Signer 1.45.0 service generated with m
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_signer-1.45.0-py3-none-any.whl", hash = "sha256:b14559eec5aa1cbcd49bbc5f4902cfd26fa2065132282f21070e7484d656abd0"},
     {file = "mypy_boto3_signer-1.45.0.tar.gz", hash = "sha256:97beea3d53f3dcf2c709be7e374ccd43dc1b1b9fd67f0260b68691dfe81bd30c"},
@@ -2680,6 +2711,7 @@ description = "Type annotations for boto3 SFN 1.45.0 service generated with mypy
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_stepfunctions-1.45.0-py3-none-any.whl", hash = "sha256:75f974b979103f960953478f6b4ba3f8818401204a2eb1942a370d57ad51440a"},
     {file = "mypy_boto3_stepfunctions-1.45.0.tar.gz", hash = "sha256:d7082dd96250ef396ff8c99359b2abc38d64dc969a0b122cbd5f4d9d36e4af4b"},
@@ -2695,6 +2727,7 @@ description = "Type annotations for boto3 STS 1.45.0 service generated with mypy
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_sts-1.45.0-py3-none-any.whl", hash = "sha256:35785774192745f5f66eb48a9d179f86e0c9d88e61ab01d102d1d7896efc2517"},
     {file = "mypy_boto3_sts-1.45.0.tar.gz", hash = "sha256:07ee2e3d7ab37fbda5a33028bea2bbe333143cdb289d95357da5f1b593dc48d9"},
@@ -2710,6 +2743,7 @@ description = "Type annotations for boto3 XRay 1.45.0 service generated with myp
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "mypy_boto3_xray-1.45.0-py3-none-any.whl", hash = "sha256:34d4013dca18598e336ff0fd5437db381ba80a5d8d71a5fe8283e9e56d8893c5"},
     {file = "mypy_boto3_xray-1.45.0.tar.gz", hash = "sha256:87b6c9276b2d52203b05b37f080fbd522c12ace226d3f95986ac05b9827d20c6"},
@@ -2737,6 +2771,7 @@ description = "Python package for creating and manipulating graphs and networks"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "networkx-3.4.2-py3-none-any.whl", hash = "sha256:df5d4365b724cf81b8c6a7312509d0c22386097011ad1abe274afd5e9d3bbc5f"},
     {file = "networkx-3.4.2.tar.gz", hash = "sha256:307c3669428c5362aab27c8a1260aa8f47c4e91d3891f48be0141738d8d053e1"},
@@ -2838,6 +2873,7 @@ description = "OpenTelemetry Python API"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "opentelemetry_api-1.31.1-py3-none-any.whl", hash = "sha256:1511a3f470c9c8a32eeea68d4ea37835880c0eed09dd1a0187acc8b1301da0a1"},
     {file = "opentelemetry_api-1.31.1.tar.gz", hash = "sha256:137ad4b64215f02b3000a0292e077641c8611aab636414632a9b9068593b7e91"},
@@ -3268,7 +3304,10 @@ files = [
 [package.dependencies]
 astroid = ">=3.3.8,<=3.4.0.dev0"
 colorama = {version = ">=0.4.5", markers = "sys_platform == \"win32\""}
-dill = {version = ">=0.3.6", markers = "python_version >= \"3.11\""}
+dill = [
+    {version = ">=0.3.6", markers = "python_version >= \"3.11\""},
+    {version = ">=0.3.7", markers = "python_version >= \"3.12\""},
+]
 isort = ">=4.2.5,!=5.13.0,<7"
 mccabe = ">=0.6,<0.8"
 platformdirs = ">=2.2.0"
@@ -3450,6 +3489,7 @@ description = "A Python slugify application that also handles Unicode"
 optional = false
 python-versions = ">=3.7"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "python-slugify-8.0.4.tar.gz", hash = "sha256:59202371d1d05b54a9e7720c5e038f928f45daaffe41dd10822f3907b937c856"},
     {file = "python_slugify-8.0.4-py2.py3-none-any.whl", hash = "sha256:276540b79961052b66b7d116620b36518847f52d5fd9e3a70164fc8c50faa6b8"},
@@ -3523,6 +3563,7 @@ description = "World timezone definitions, modern and historical"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "pytz-2024.2-py2.py3-none-any.whl", hash = "sha256:31c7c1817eb7fae7ca4b8c7ee50c72f93aa2dd863de768e1ef4245d426aa0725"},
     {file = "pytz-2024.2.tar.gz", hash = "sha256:2aa355083c50a0f93fa581709deac0c9ad65cca8a9e9beac660adcbd493c798a"},
@@ -3535,7 +3576,7 @@ description = "Python for Window Extensions"
 optional = false
 python-versions = "*"
 groups = ["dev"]
-markers = "sys_platform == \"win32\""
+markers = "python_version < \"3.15.0\" and sys_platform == \"win32\""
 files = [
     {file = "pywin32-308-cp310-cp310-win32.whl", hash = "sha256:796ff4426437896550d2981b9c2ac0ffd75238ad9ea2d3bfa67a1abd546d262e"},
     {file = "pywin32-308-cp310-cp310-win_amd64.whl", hash = "sha256:4fc888c59b3c0bef905ce7eb7e2106a07712015ea1c8234b703a088d46110e8e"},
@@ -3564,6 +3605,7 @@ description = "YAML parser and emitter for Python"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "pyyaml-6.0.5-cp310-cp310-macosx_10_15_x86_64.whl", hash = "sha256:7ee8c95b9882fd00cc32ef3bb61a1cce63d373f70ccc486b669ae2b97a87516e"},
     {file = "pyyaml-6.0.5-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:4669bbe5e38dc123de3f08337093f3e611152519c271209ba8fcd3d7ffc5e783"},
@@ -3649,6 +3691,7 @@ description = "JSON Referencing + Python"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "referencing-0.35.1-py3-none-any.whl", hash = "sha256:eda6d3234d62814d1c64e305c1331c9a3a6132da475ab6382eaa997b21ee75de"},
     {file = "referencing-0.35.1.tar.gz", hash = "sha256:25b42124a6c8b632a425174f24087783efb348a6f1e0008e63cd4466fedf703c"},
@@ -3665,6 +3708,7 @@ description = "Alternative regular expression module, to replace re."
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "regex-2024.11.6-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:ff590880083d60acc0433f9c3f713c51f7ac6ebb9adf889c79a261ecf541aa91"},
     {file = "regex-2024.11.6-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:658f90550f38270639e83ce492f27d2c8d2cd63805c65a13a14d36ca126753f0"},
@@ -3773,6 +3817,7 @@ files = [
     {file = "requests-2.34.2-py3-none-any.whl", hash = "sha256:2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"},
     {file = "requests-2.34.2.tar.gz", hash = "sha256:f288924cae4e29463698d6d60bc6a4da69c89185ad1e0bcc4104f584e960b9ed"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [package.dependencies]
 certifi = ">=2023.5.7"
@@ -3810,6 +3855,7 @@ description = "Python bindings to Rust's persistent data structures (rpds)"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "rpds_py-0.22.3-cp310-cp310-macosx_10_12_x86_64.whl", hash = "sha256:6c7b99ca52c2c1752b544e310101b98a659b720b21db00e65edca34483259967"},
     {file = "rpds_py-0.22.3-cp310-cp310-macosx_11_0_arm64.whl", hash = "sha256:be2eb3f2495ba669d2a985f9b426c1797b7d48d6963899276d22f23e33d47e37"},
@@ -3923,6 +3969,7 @@ description = "ruamel.yaml is a YAML parser/emitter that supports roundtrip pres
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "ruamel_yaml-0.19.1-py3-none-any.whl", hash = "sha256:27592957fedf6e0b62f281e96effd28043345e0e66001f97683aa9a40c667c93"},
     {file = "ruamel_yaml-0.19.1.tar.gz", hash = "sha256:53eb66cd27849eff968ebf8f0bf61f46cdac2da1d1f3576dd4ccee9b25c31993"},
@@ -3959,6 +4006,7 @@ description = "Most extensible Python build backend with support for C/C++ exten
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "setuptools-84.2.1-py3-none-any.whl", hash = "sha256:ca140b45d5325a9478f880e351484f62fef15f336462e449ca0c03c873d589c2"},
     {file = "setuptools-84.2.1.tar.gz", hash = "sha256:3ff8b3b5492a0aa66960f4419365a86b84e013070d4313e4d4a6894f5d64d6bc"},
@@ -4203,6 +4251,7 @@ description = "Computer algebra system (CAS) in Python"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "sympy-1.14.0-py3-none-any.whl", hash = "sha256:e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"},
     {file = "sympy-1.14.0.tar.gz", hash = "sha256:d3d3fe8df1e5a0b42f0e7bdf50541697dbe7d23746e894990c030e2b05e72517"},
@@ -4221,6 +4270,7 @@ description = "The most basic Text::Unidecode port"
 optional = false
 python-versions = "*"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "text-unidecode-1.3.tar.gz", hash = "sha256:bad6603bb14d279193107714b288be206cac565dfa49aa5b105294dd5c4aab93"},
     {file = "text_unidecode-1.3-py2.py3-none-any.whl", hash = "sha256:1311f10e8b895935241623731c2ba64f4c455287888b18189350b67134a822e8"},
@@ -4337,6 +4387,7 @@ files = [
     {file = "types_python_dateutil-2.9.0.20241206-py3-none-any.whl", hash = "sha256:e248a4bc70a486d3e3ec84d0dc30eec3a5f979d6e7ee4123ae043eedbb987f53"},
     {file = "types_python_dateutil-2.9.0.20241206.tar.gz", hash = "sha256:18f493414c26ffba692a72369fea7a154c502646301ebfe3d56a04b3767284cb"},
 ]
+markers = {dev = "python_version < \"3.15.0\""}
 
 [[package]]
 name = "types-s3transfer"
@@ -4396,7 +4447,7 @@ description = "Provider of IANA time zone data"
 optional = false
 python-versions = ">=2"
 groups = ["dev"]
-markers = "platform_system == \"Windows\""
+markers = "python_version < \"3.15.0\" and platform_system == \"Windows\""
 files = [
     {file = "tzdata-2024.2-py2.py3-none-any.whl", hash = "sha256:a48093786cdcde33cad18c2555e8532f34422074448fbc874186f0abd79565cd"},
     {file = "tzdata-2024.2.tar.gz", hash = "sha256:7d85cc416e9382e69095b7bdf4afd9e3880418a2413feec7069d533d6b4e31cc"},
@@ -4409,6 +4460,7 @@ description = "tzinfo object for the local timezone"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "tzlocal-5.4.5-py3-none-any.whl", hash = "sha256:ecab534f6d65d9deb4c4ea52c121ab6dd5958e9b878e71dcb102578269752454"},
     {file = "tzlocal-5.4.5.tar.gz", hash = "sha256:ba976898bad27945178c9ca25c222c19e322b30c10342b9f40b46714f70d2d5f"},
@@ -4461,6 +4513,7 @@ description = "Filesystem events monitoring"
 optional = false
 python-versions = ">=3.8"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "watchdog-4.0.2-cp310-cp310-macosx_10_9_universal2.whl", hash = "sha256:ede7f010f2239b97cc79e6cb3c249e72962404ae3865860855d5cbe708b0fd22"},
     {file = "watchdog-4.0.2-cp310-cp310-macosx_10_9_x86_64.whl", hash = "sha256:a2cffa171445b0efa0726c561eca9a27d00a1f2b83846dbd5a4f639c4f8ca8e1"},
@@ -4509,6 +4562,7 @@ description = "The comprehensive WSGI web application library."
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "werkzeug-3.1.3-py3-none-any.whl", hash = "sha256:54b78bf3716d19a65be4fceccc0d1d7b89e608834989dfae50ea87564639213e"},
     {file = "werkzeug-3.1.3.tar.gz", hash = "sha256:60723ce945c19328679790e3282cc758aa4a6040e4bb330f53d30fa546d44746"},
@@ -4527,6 +4581,7 @@ description = "Command line tool for manipulating wheel files"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.15.0\""
 files = [
     {file = "wheel-0.48.0-py3-none-any.whl", hash = "sha256:3217dcc807155e45db462d7ef2431f5ddda0d7273b700d05a67b271ceb1287ab"},
     {file = "wheel-0.48.0.tar.gz", hash = "sha256:94800765601e9171bf5d58d066e640662842bcedcbab982b2c90787a2c987322"},
@@ -4617,6 +4672,7 @@ description = "Backport of pathlib-compatible object wrapper for zip files"
 optional = false
 python-versions = ">=3.9"
 groups = ["dev"]
+markers = "python_version < \"3.16\""
 files = [
     {file = "zipp-3.21.0-py3-none-any.whl", hash = "sha256:ac1bbe05fd2991f160ebce24ffbac5f6d11d83dc90891255885223d42b3cd931"},
     {file = "zipp-3.21.0.tar.gz", hash = "sha256:2c9958f6430a2040341a52eb608ed6dd93ef4392e02ffe219417c1b28b5dd1f4"},
@@ -4632,5 +4688,5 @@ type = ["pytest-mypy"]
 
 [metadata]
 lock-version = "2.1"
-python-versions = ">=3.11.5,<3.12"
-content-hash = "7d5a7988b816c3a83a511baa6fefd9900a3125d7b2a18fd66bb85f7a2e9baca0"
+python-versions = "^3.11.5"
+content-hash = "ef37dd10e4bacad6dafa1829c44ff6d8e338f6dc8d0d0b01a0ecd69358bb80d5"
