@@ -41,7 +41,7 @@ lxml = "^5.3.0"
 pydantic = "^2.9.2"
 boto3 = "^1.35.57"
 structlog = "^24.4.0"
-notifications-python-client = "^10.0.1"
+notifications-python-client = ">=10.0.1,<14.0.0"
 
 [tool.poetry.group.database.dependencies]
 sqlalchemy = "^2.0.36"
@@ -117,10 +117,10 @@ lxml = "^5.3.0"
 # These two Lambdas send notifications; PTI only imports its hash helper.
 [tool.poetry.group.generate_output_zip.dependencies]
 lxml = "^5.3.0"
-notifications-python-client = "^10.0.1"
+notifications-python-client = ">=10.0.1,<14.0.0"
 
 [tool.poetry.group.metadata_aggregation.dependencies]
-notifications-python-client = "^10.0.1"
+notifications-python-client = ">=10.0.1,<14.0.0"
 
 # Dev & Tooling Dependencies
 [tool.poetry.group.model_gen.dependencies]
